@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Likith Chanda | Portfolio</title>
+  <meta name="description" content="Portfolio of Likith Chanda — Aspiring Software Engineer focusing on Python, React, and Django." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== Theme tokens ===== */
+    :root{
+      --bg:#0b0f17; --panel:#121826; --text:#e7eef8; --muted:#97a3b6;
+      --accent:#3fc1ff; --accent-2:#22d38b; --glow: 0 0 30px rgba(63,193,255,.55);
+    }
+
+    /* ===== Base ===== */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:
+      radial-gradient(1200px 700px at 100% -10%, rgba(34,211,139,.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(63,193,255,.08), transparent 60%),
+      var(--bg); color:var(--text); font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;}
+
+    /* ===== Header / Nav ===== */
+    .site-header{position:sticky;top:0;z-index:50;backdrop-filter: blur(10px);
+      background:linear-gradient(180deg, rgba(11,15,23,.8), rgba(11,15,23,.55));}
+    .nav{max-width:1120px;margin:auto;display:flex;align-items:center;gap:20px;padding:14px 20px;border-bottom:1px solid rgba(63,193,255,.25);
+      box-shadow: inset 0 -3px 0 0 var(--accent), var(--glow);} /* glowing bottom border */
+    .brand{font-family:Poppins, Inter, sans-serif;font-weight:700;letter-spacing:.3px;font-size:1.4rem}
+    .spacer{flex:1}
+    .nav a{color:var(--muted);text-decoration:none;padding:.6rem .8rem;border-radius:10px;transition: .2s ease}
+    .nav a:hover{color:var(--text);background:rgba(63,193,255,.15)}
+    .nav a.active{color:var(--bg);background:linear-gradient(90deg,var(--accent),var(--accent-2));}
+
+    /* ===== Sections & type ===== */
+    section{max-width:1120px;margin:0 auto;padding:88px 20px;scroll-margin-top:90px;}
+    h1,h2{font-family:Poppins, Inter, sans-serif;margin:0 0 14px}
+    h1{font-size:clamp(42px,6vw,64px);line-height:1.05;font-weight:800;letter-spacing:.2px}
+    h2{font-size:clamp(24px,3vw,34px)}
+    p.lead{color:var(--muted);font-size:1.05rem;max-width:70ch}
+
+    /* ===== Hero ===== */
+    .hero{display:grid;grid-template-columns:0.6fr 1.4fr;gap:28px;align-items:center}
+    .avatar{display:flex;align-items:flex-start}
+    .avatar-wrap{position:relative;display:inline-grid;place-items:center;width:220px;height:220px}
+    .avatar-circle{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg, rgba(63,193,255,.2), rgba(34,211,139,.15));filter:blur(16px)}
+    .profile-pic{position:relative;width:100%;height:100%;object-fit:cover;border-radius:50%;border:4px solid var(--accent);background:#0d1422;box-shadow:var(--glow)}
+    .avatar-fallback{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;color:#b8dfff;font-weight:800;font-family:Poppins, Inter, sans-serif;font-size:42px;border:4px dashed rgba(63,193,255,.35)}
+
+    .badge{display:inline-flex;gap:8px;align-items:center;background:rgba(63,193,255,.12);color:#cfeaff;border:1px solid rgba(63,193,255,.35);padding:6px 12px;border-radius:999px;font-size:.9rem}
+    .actions{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .btn{appearance:none;border:none;padding:12px 16px;border-radius:12px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+    .btn.primary{color:var(--bg);background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:var(--glow)}
+    .btn.ghost{color:var(--text);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+
+    /* ===== Cards / grids ===== */
+    .card{background:var(--panel);border:1px solid rgba(255,255,255,.08);border-radius:16px;box-shadow: 0 10px 30px rgba(0,0,0,.35)}
+    .card.pad{padding:20px}
+    .skills{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{border:1px solid rgba(255,255,255,.16);padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04)}
+    .group{margin:18px 0}
+    .group h3{margin:0 0 8px;font-size:1.05rem;color:#d7e6ff}
+
+    .grid{display:grid;gap:18px}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .project .tech{color:var(--muted);font-size:.95rem;margin:.4rem 0 0}
+    .project a{color:var(--accent)}
+
+    /* ===== Resume embed ===== */
+    .embed{width:100%;height:680px;border:0;border-radius:14px}
+
+    /* ===== Contact form ===== */
+    form{display:grid;gap:12px;max-width:720px}
+    input, textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--text);}
+    textarea{min-height:140px;resize:vertical}
+
+    footer{padding:40px 20px;color:var(--muted);text-align:center}
+
+    /* ===== Responsive ===== */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;justify-items:center;text-align:center}
+      .avatar{justify-content:center}
+    }
+
+    /* ===== Reveal animation ===== */
+    [data-reveal]{opacity:0;transform:translateY(12px);transition:.6s ease}
+    [data-reveal].visible{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header class="site-header" aria-label="Site header">
+    <nav class="nav" aria-label="Primary">
+      <div class="brand">LIKITH CHANDA</div>
+      <div class="spacer" aria-hidden="true"></div>
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero" aria-label="Introduction">
+    <!-- LEFT: photo just under the nav -->
+    <div class="avatar" data-reveal>
+      <div class="avatar-wrap">
+        <span class="avatar-circle" aria-hidden="true"></span>
+        <img id="profilePic" src="IMG-20250909-WA0019[1].jpg" alt="Photo of Likith Chanda" class="profile-pic" onerror="this.style.display='none';document.getElementById('pf-fallback').style.display='grid'">
+        <div id="pf-fallback" class="avatar-fallback" style="display:none">LC</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: name big + actions -->
+    <div>
+      <span class="badge" data-reveal> Aspiring Software Engineer — Python • React • Django </span>
+      <h1 data-reveal style="transition-delay:.05s">LIKITH CHANDA</h1>
+      <p class="lead" data-reveal style="transition-delay:.1s">I'm a Master's student in Computer Science at the University of Illinois Springfield (CGPA 3.83/4.0). I enjoy working in agile teams to turn problems into simple, reliable web applications.</p>
+      <div class="actions" data-reveal style="transition-delay:.15s">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn ghost" href="mailto:likith.chanda0404@gmail.com">Email Me</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/chanda-likith-43ab00267" target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p class="lead" data-reveal>
+      I'm pursuing an MS in Computer Science at the University of Illinois Springfield and completed my B.Tech in CSE at St. Martin's Engineering College. I focus on practical web development and simple AI features that help people. I care about clear communication, being inclusive, and improving step by step.
+    </p>
+  </section>
+
+  <!-- SKILLS (no DSA or Cloud) -->
+  <section id="skills" aria-label="Skills">
+    <h2>Skills</h2>
+    <p class="lead" data-reveal>Here’s what I use most. I’m actively learning and improving every month.</p>
+    <div class="group" data-reveal>
+      <h3>Languages</h3>
+      <div class="skills">
+        <span class="chip">Python</span>
+        <span class="chip">JavaScript (ES6+)</span>
+        <span class="chip">HTML5</span>
+        <span class="chip">CSS3 (Flexbox/Grid)</span>
+        <span class="chip">Machine learning(basics)</span>
+      </div>
+    </div>
+    <div class="group" data-reveal>
+      <h3>Frameworks & Libraries</h3>
+      <div class="skills">
+        <span class="chip">Django</span>
+        <span class="chip">React</span>
+      </div>
+    </div>
+    <div class="group" data-reveal>
+      <h3>Databases & Tools</h3>
+      <div class="skills">
+        <span class="chip">MySQL</span>
+        <span class="chip">Git & GitHub</span>
+        <span class="chip">VS Code</span>
+        <span class="chip">Jupyter Notebook</span>
+      </div>
+    </div>
+   
+  </section>
+
+  <!-- PROJECTS -->
+  <!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid cols-2">
+    
+    <!-- Project 1 -->
+    <article class="card pad project" data-reveal>
+      <h3 style="margin-top:0">The Intelligence Ambulance</h3>
+      <p class="lead">AI-integrated ambulance system to support faster, smarter emergency response.</p>
+      <p class="tech">Tech: Python, basic decision logic, sensors/IoT (concept), teamwork</p>
+      <p><a href="https://github.com/your-username/intelligence-ambulance" target="_blank">GitHub Repo</a></p>
+    </article>
+    
+    <!-- Project 2 -->
+    <article class="card pad project" data-reveal style="transition-delay:.07s">
+      <h3 style="margin-top:0">Pneumonia Detection from Chest X-rays</h3>
+      <p class="lead">A simple ML pipeline that flags pneumonia on medical images to speed up triage.</p>
+      <p class="tech">Tech: Python, scikit-learn / CNN (choose one), data prep, evaluation</p>
+      <p><a href="https://github.com/your-username/pneumonia-detection" target="_blank">GitHub Repo</a></p>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="card pad project" data-reveal style="transition-delay:.14s">
+      <h3 style="margin-top:0">Portfolio Website</h3>
+      <p class="lead">Personal portfolio built with HTML, CSS, and JavaScript to showcase projects, resume, and contact details.</p>
+      <p class="tech">Tech: HTML, CSS, JavaScript</p>
+      <p>
+        <a href="https://github.com/your-username/portfolio-website" target="_blank">GitHub Repo</a> &nbsp;|&nbsp;
+        <a href="https://your-username.github.io/portfolio-website/" target="_blank">Live Demo</a>
+      </p>
+    </article>
+
+  </div>
+</section>
+
+
+  <!-- RESUME -->
+  <section id="resume">
+    <h2>Resume</h2>
+    <p class="lead">Download my latest resume or preview it below.</p>
+    <div class="actions" style="margin:16px 0">
+      <a class="btn primary" href="LIKITH NEW RESUME.pdf" download>Download PDF</a>
+      <a class="btn ghost" href="LIKITH NEW RESUME.pdf" target="_blank" rel="noreferrer">Open in new tab</a>
+    </div>
+    <div class="card pad" style="padding:0" data-reveal>
+      <iframe class="embed" src="LIKITH NEW RESUME.pdf" title="Resume Preview"></iframe>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="lead">Have an opportunity or want to collaborate? Send a message.</p>
+    <form id="contactForm" class="card pad" data-reveal onsubmit="sendMessage(event)">
+      <label for="name" class="sr-only">Your Name</label>
+      <input type="text" id="name" placeholder="Your Name" required>
+      <label for="email" class="sr-only">Your Email</label>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <label for="message" class="sr-only">Your Message</label>
+      <textarea id="message" placeholder="Your Message" required></textarea>
+      <div class="actions">
+        <button class="btn primary" type="submit">Send</button>
+        <button class="btn ghost" type="reset">Clear</button>
+      </div>
+      <small id="status" style="color:var(--muted)"></small>
+    </form>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Likith Chanda · <a href="https://www.linkedin.com/in/chanda-likith-43ab00267" target="_blank" rel="noreferrer" style="color:var(--accent)">LinkedIn</a>
+  </footer>
+
+  <script>
+    // Highlight current section
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav a');
+    const byId = id => document.querySelector(`[href="#${id}"]`);
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          navLinks.forEach(a=>a.classList.remove('active'));
+          const id = entry.target.getAttribute('id');
+          const link = byId(id);
+          if(link) link.classList.add('active');
+        }
+      });
+    },{rootMargin:'-50% 0px -45% 0px', threshold:0});
+    sections.forEach(s=>io.observe(s));
+
+    // Reveal animation
+    const reveals = document.querySelectorAll('[data-reveal]');
+    const rio = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); rio.unobserve(e.target);} });
+    },{threshold:.15});
+    reveals.forEach(el=>rio.observe(el));
+
+    // Contact mailto
+    function sendMessage(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if(!name || !email || !msg){ return; }
+      const subject = encodeURIComponent(`Portfolio message from ${name}`);
+      const body = encodeURIComponent(`${msg}\n\n— ${name} (${email})`);
+      const mailto = `mailto:likith.chanda0404@gmail.com?subject=${subject}&body=${body}`;
+      document.getElementById('status').textContent = 'Opening your email app…';
+      window.location.href = mailto;
+    }
+
+    // Year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
